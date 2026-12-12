@@ -11,13 +11,13 @@ Os ícones do design system **LIFF Produtos** e os logos dos assistentes de IA, 
 
 ## Instalar
 
-Direto do repo privado (o jeito que os produtos usam: localmente vale o seu login do git; no CI, o `DEPLOY_PAT`):
+Direto do repo privado (o jeito que os produtos usam: localmente vale o seu acesso ao GitHub por SSH; no CI, a deploy key só de leitura deste repo, segredo `LIFF_ICONS_DEPLOY_KEY` em cada produto):
 
 ```
 npm i git+https://github.com/CodebunkerAI/liff-icons.git#v0.1.1
 ```
 
-O `dist/` fica versionado, então a instalação não roda build. No Docker, troque `https://github.com/` por uma URL com o token só no `RUN` da instalação (`GIT_CONFIG_COUNT`/`GIT_CONFIG_KEY_0`/`GIT_CONFIG_VALUE_0`, com o token num build secret), para ele não ficar em nenhuma camada da imagem.
+O `dist/` fica versionado, então a instalação não roda build. No Docker, a chave entra como build secret (`--mount=type=secret,id=liff_icons_key`) só no `RUN` da instalação, com `GIT_SSH_COMMAND="ssh -i /run/secrets/liff_icons_key -o StrictHostKeyChecking=yes"` e a chave do host do GitHub fixada em `/etc/ssh/ssh_known_hosts`; com pnpm (lock em https), some `GIT_CONFIG_KEY_0=url.ssh://git@github.com/.insteadOf` / `GIT_CONFIG_VALUE_0=https://github.com/`. Exemplos: Dockerfile do InovaBem, do RegFlows e o Dockerfile.web do LIFF Tax.
 
 Também sai no GitHub Packages, para quem preferir; no `.npmrc` do projeto:
 
