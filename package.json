@@ -1,0 +1,25 @@
+{
+  "name": "@codebunkerai/liff-icons",
+  "version": "0.1.0",
+  "description": "Ícones do design system LIFF Produtos (traço de 2px, base + destaque) e logos dos assistentes de IA, para todos os produtos LIFF.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "https://github.com/CodebunkerAI/liff-icons.git" },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
+  "files": ["dist", "src/icons.json", "assistentes"],
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./assistentes": { "types": "./dist/assistentes.d.ts", "default": "./dist/assistentes.js" },
+    "./icons.json": "./src/icons.json",
+    "./assistentes/*": "./assistentes/*"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  }
+}
