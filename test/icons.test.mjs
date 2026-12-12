@@ -24,3 +24,9 @@ test("logos dos assistentes viram data URI", () => {
   assert.deepEqual(ASSISTENTES.map((a) => a.id), ["claude", "chatgpt", "grok", "copilot", "amazon-quick"]);
   for (const a of ASSISTENTES) assert.match(a.src, /^data:image\/(png|svg\+xml);base64,/);
 });
+
+test("dist/ versionado bate com o gerado (rode npm run build e commite)", async () => {
+  const { execSync } = await import("node:child_process");
+  const sujo = execSync("git status --porcelain dist", { encoding: "utf8" }).trim();
+  assert.equal(sujo, "", `dist/ desatualizado:\n${sujo}`);
+});

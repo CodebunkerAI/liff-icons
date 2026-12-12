@@ -11,7 +11,15 @@ Os ícones do design system **LIFF Produtos** e os logos dos assistentes de IA, 
 
 ## Instalar
 
-O pacote é privado, no GitHub Packages. No `.npmrc` do projeto:
+Direto do repo privado (o jeito que os produtos usam: localmente vale o seu login do git; no CI, o `DEPLOY_PAT`):
+
+```
+npm i git+https://github.com/CodebunkerAI/liff-icons.git#v0.1.1
+```
+
+O `dist/` fica versionado, então a instalação não roda build. No Docker, troque `https://github.com/` por uma URL com o token só no `RUN` da instalação (`GIT_CONFIG_COUNT`/`GIT_CONFIG_KEY_0`/`GIT_CONFIG_VALUE_0`, com o token num build secret), para ele não ficar em nenhuma camada da imagem.
+
+Também sai no GitHub Packages, para quem preferir; no `.npmrc` do projeto:
 
 ```
 @codebunkerai:registry=https://npm.pkg.github.com
@@ -51,5 +59,5 @@ Claude, ChatGPT, Grok, Microsoft Copilot e Amazon Quick (`ASSISTENTES` em `@code
 ## Publicar uma versão
 
 1. Ajuste `version` no `package.json` (semver: ícone novo = minor; mudança de desenho ou nome = major).
-2. `npm test`
+2. `npm run build` e commite o `dist/` (o teste falha se estiver desatualizado); `npm test`
 3. Tag `vX.Y.Z` igual à versão e push da tag: o workflow **Publicar** manda para o GitHub Packages.
